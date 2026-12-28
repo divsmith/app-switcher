@@ -33,21 +33,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
-        for shortcut in model.config.shortcuts where !shortcut.key.isEmpty {
-            var title = "\(shortcut.name)    \(model.config.leaderSymbols) \(shortcut.key)"
-            if AppActivator.url(for: shortcut.bundleID) == nil {
-                title += "  (not installed)"
-            } else if model.failedKeys.contains(shortcut.keyCode) {
-                title += "  (shortcut unavailable)"
-            }
-            let item = menu.addItem(withTitle: title, action: #selector(openApp(_:)), keyEquivalent: "")
-            item.target = self
-            item.representedObject = shortcut.bundleID
-        }
         for problem in model.problems {
             menu.addItem(withTitle: problem, action: nil, keyEquivalent: "")
         }
-        menu.addItem(.separator())
+        if !model.problems.isEmpty { menu.addItem(.separator()) }
         menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",").target = self
         let login = menu.addItem(withTitle: "Launch at Login", action: #selector(toggleLogin), keyEquivalent: "")
         login.target = self
@@ -58,12 +47,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         }
         menu.addItem(.separator())
         menu.addItem(withTitle: "Quit App Switcher", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-    }
-
-    @objc private func openApp(_ sender: NSMenuItem) {
-        if let bundleID = sender.representedObject as? String {
-            AppActivator.activate(bundleID: bundleID)
-        }
     }
 
     @objc private func openSettings() {
