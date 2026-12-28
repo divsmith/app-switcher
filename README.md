@@ -28,3 +28,7 @@ renamed to `config.corrupt-<time>.json` rather than overwritten.
 
 - A single key (Caps Lock, Right ⌘) cannot be the leader.
 - macOS may not report that another app uses the same combination; both will then react.
+
+## License
+
+[MIT](LICENSE)
